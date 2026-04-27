@@ -1,0 +1,19 @@
+<nav>
+    <a href="{% url 'index' %}">Главная</a> {# Предполагается, что у вас есть URL с name='home' #}
+
+    {% if user.is_authenticated %}
+        {# Пользователь вошел #}
+        <span>Привет, {{ user.username }}!</span>
+        <a href="{% url 'password_change' %}">Сменить пароль</a>
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="nav-link text-white" style="background: none; border: none; cursor: pointer;">
+                Выйти
+            </button>
+        </form>
+    {% else %}
+        {# Пользователь не вошел #}
+        <a href="{% url 'login' %}">Войти</a>
+        <a href="{% url 'register' %}">Регистрация</a>
+    {% endif %}
+</nav>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Мой Сайт{% endblock %}</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; }
+        nav { margin-bottom: 20px; padding: 10px; background-color: #f0f0f0; }
+        nav a { margin-right: 15px; text-decoration: none; color: #333; }
+        nav a:hover { color: #007bff; }
+        .content { border: 1px solid #ccc; padding: 20px; }
+        .course-item, .author-item, .student-item { margin-bottom: 15px; padding: 10px; border: 1px dashed #eee; }
+        .course-item h3, .author-item h3, .student-item h3 { margin-top: 0; }
+        .error-message { color: red; font-weight: bold; }
+    </style>
+    {% block head %}
+    {% endblock %}
+</head>
+<body>
+    <header>
+        <!-- Навигация будет здесь (Часть 5) -->
+        {% include 'includes/nav.html' %}
+    </header>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <p>© 2023 Мой Сайт</p>
+    </footer>
