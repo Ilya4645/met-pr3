@@ -7,7 +7,7 @@ def validate_phone_number(value):
     if not value.replace('+', '').isdigit() and value != '':
         raise ValidationError('Номер телефона должен содержать только цифры и знак +')
 class CustomUser(AbstractUser):
-    phone_number = models.CharField(max_length=15, blank=True, verbose_name="Номер телефона")
+    phone_number = models.CharField(validators=[validate_phone_number], max_length=15, blank=True, verbose_name="Номер телефона")
     email = models.EmailField(unique=True, verbose_name="Электронная почта")
     first_name = models.CharField(null=True, verbose_name="Имя")
     last_name = models.CharField(null=True, verbose_name="Фамилия")

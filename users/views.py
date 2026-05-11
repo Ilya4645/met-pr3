@@ -14,7 +14,7 @@ def register_view(request):
         if form.is_valid():
             user = form.save() # Сохраняет нового пользователя
             login(request, user)
-            return redirect(reverse_lazy('index'))
+            return redirect('index')
     else:
         form = CustomUserCreationForm() # Пустая форма для GET-запроса
 
