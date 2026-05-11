@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+
+{% block title %}Доступ запрещен{% endblock %}
+
+{% block content %}
+<h2>Доступ запрещен</h2>
+<p>{{ message }}</p>
+<p><a href="{% url 'user_list' %}">Вернуться к списку пользователей</a></p>
+{% endblock %}

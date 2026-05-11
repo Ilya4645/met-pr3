@@ -1,0 +1,26 @@
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+Subject: Password reset on 127.0.0.1:8000
+From: webmaster@localhost
+To: 2@2.2.ru
+Date: Mon, 11 May 2026 09:41:53 +0000
+Message-ID: <177849251360.19936.12448522024594082940@DESKTOP-5GMJOFA>
+
+
+You're receiving this email because you requested a password reset for your u=
+ser account at 127.0.0.1:8000.
+
+Please go to the following page and choose a new password:
+
+http://127.0.0.1:8000/auth/reset/Mg/d8ez9t-961c469e800b8ed21489e53cd58d89f1/
+
+In case you=E2=80=99ve forgotten, you are: user
+
+Thanks for using our site!
+
+The 127.0.0.1:8000 team
+
+
+
+-------------------------------------------------------------------------------

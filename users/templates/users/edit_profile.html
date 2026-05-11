@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Редактировать профиль{% endblock %}
+
+{% block content %}
+<h1>Редактировать профиль: {{ user_profile.username }}</h1>
+
+<form method="post" enctype="multipart/form-data"> {# enctype нужен для загрузки файлов (например, аватара) #}
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">Сохранить изменения</button>
+</form>
+
+<p><a href="{% url 'profile' pk=user_profile.pk %}">Отмена</a></p>
+{% endblock %}

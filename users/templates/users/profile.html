@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% load static %} {# Если будете использовать статику #}
+
+{% block title %}Профиль {{ user_profile.username }}{% endblock %}
+
+{% block content %}
+<h1>Профиль пользователя: {{ user_profile.username }}</h1>
+
+<p><strong>Имя:</strong> {{ user_profile.first_name }} {{ user_profile.last_name }}</p>
+<p><strong>Email:</strong> {{ user_profile.email }}</p>
+<p><strong>Телефон:</strong> {{ user_profile.phone_number|default:"Не указан" }}</p> {# display, если есть, иначе "Не указан" #}
+<p><strong>Дата регистрации:</strong> {{ user_profile.date_joined|date:"d M Y" }}</p>
+
+{# Показываем кнопки действий только если пользователь аутентифицирован #}
+{% if request.user.is_authenticated %}
+    {# Если это профиль текущего пользователя #}
+    {% if is_owner %}
+        <p><a href="{% url 'edit_profile' %}">Редактировать профиль</a></p>
+    {# Если это профиль друга (но не владельца) #}
+    {% elif is_friend %}
+        {# Действия с другом - например, удалить из друзей #}
+        <form method="post" action="{% url 'remove_friend' pk=user_profile.pk %}">
+            {% csrf_token %}
+            <button type="submit">Удалить из друзей</button>
+        </form>
+    {# Если это незнакомый человек (и доступ разрешен, что в нашем случае не должно произойти) #}
+    {% else %}
+        {# Это условие не должно достигаться из-за проверки в view, но на всякий случай #}
+        <form method="post" action="{% url 'add_friend' pk=user_profile.pk %}">
+            {% csrf_token %}
+            <button type="submit">Добавить в друзья</button>
+        </form>
+    {% endif %}
+{% endif %}
+
+{# TODO: Список друзей #}
+<h3>Друзья:</h3>
+{% if user_profile.friends.all %} {# или user_profile.friend_of.all, в зависимости от того, чей список показываем #}
+  <ul>
+    {% for friend in user_profile.friends.all %} {# Показываем друзей текущего пользователя #}
+      <li><a href="{% url 'profile' pk=friend.pk %}">{{ friend.username }}</a></li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>У пользователя пока нет друзей.</p>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Список пользователей{% endblock %}
+
+{% block content %}
+<h1>Список пользователей</h1>
+<ul>
+    {% for item in users %}
+        {% with user=item.user is_owner=item.is_owner is_friend=item.is_friend %}
+            <li>
+                <a href="{% url 'profile' pk=user.pk %}">{{ user.username }}</a>
+                {% if request.user.is_authenticated and not is_owner and not is_friend %}
+                    <form method="post" action="{% url 'add_friend' pk=user.pk %}" style="display: inline;">
+                        {% csrf_token %}
+                        <button type="submit">Добавить в друзья</button>
+                    </form>
+                {# Опционально: Если они уже друзья, можно вывести сообщение #}
+                {% elif is_friend %}
+                    <small>(Вы друзья)</small>
+                {# Опционально: Если это собственно профиль пользователя, ничего не показываем #}
+                {% elif is_owner %}
+                    <small>(Это вы)</small>
+                {% endif %}
+            </li>
+        {% endwith %}
+    {% endfor %}
+</ul>
+{% endblock %}
