@@ -1,5 +1,6 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.urls import reverse_lazy
+from django.contrib import messages
 from django.contrib.auth import login
 from django.contrib.auth.forms import UserChangeForm
 from django.contrib.auth.views import LoginView, LogoutView, PasswordChangeView, PasswordChangeDoneView, PasswordResetView, PasswordResetDoneView, PasswordResetConfirmView, PasswordResetCompleteView
@@ -7,23 +8,41 @@ from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.views import View
 from .models import CustomUser
 from .forms import CustomUserCreationForm, CustomUserChangeForm
+import logging
+from PIL import Image
+
+logger = logging.getLogger(__name__)
+
+
 
 def register_view(request):
     if request.method == 'POST':
         form = CustomUserCreationForm(request.POST)
         if form.is_valid():
-            user = form.save() # Сохраняет нового пользователя
-            login(request, user)
-            return redirect('index')
+            try:
+                user = form.save()  # Сохраняет нового пользователя
+                logging.info("User %s registered successfully.", user.username)
+                login(request, user)
+                return redirect('index')
+            except Exception as e:
+                # Логирование исключений при регистрации (например, проблемы с базой данных)
+                logging.error("Error during registration of user %s: %s", form.cleaned_data.get('username', 'N/A'), e,
+                              exc_info=True)
+                # Не возвращаем пустой except - логируем ошибку
+                return render(request, 'auth/register.html',
+                              {'form': form, 'error': 'Произошла ошибка при регистрации. Попробуйте позже.'})
+        else:
+            logging.warning("Registration failed for username: %s due to form errors.",
+                            form.cleaned_data.get('username', 'N/A'))
     else:
         form = CustomUserCreationForm() # Пустая форма для GET-запроса
 
     return render(request, 'registration/register.html', {'form': form})
 
 class CustomLoginView(LoginView):
-    template_name = 'registration/login.html' # Указываем наш кастомный шаблон
-    redirect_authenticated_user = True # Перенаправлять, если пользователь уже залогинен
-    redirect_field_name = 'next' # Поле для перенаправления после логина (если есть в URL)
+    template_name = 'registration/login.html'
+    redirect_authenticated_user = True
+    redirect_field_name = 'next'
 
     def get_success_url(self):
         return reverse_lazy('index')
@@ -181,9 +200,53 @@ class EditProfileView(LoginRequiredMixin, UserPassesTestMixin, View):
 
         form = CustomUserChangeForm(request.POST, instance=user)
         if form.is_valid():
-            user = form.save()
-            return redirect('profile', pk=user.pk)  # Перенаправление на профиль отредактированного пользователя
+            try:
+                avatar = request.FILES.get('avatar')
+                if avatar:
+                    try:
+                        img = Image.open(avatar)
+                        img.verify()
+
+                        if avatar.content_type not in ['image/jpeg', 'image/png', 'image/gif']:
+                            logging.warning("User %s tried to upload invalid image file type: %s", user.username,
+                                            avatar.content_type)
+                            messages.error(request,
+                                           "Недопустимый тип файла. Пожалуйста, загрузите изображение (jpg, png, gif).")
+                            # Не сохраняем, возвращаем форму с ошибкой
+                            return render(request, self.template_name, {'form': form})
+                        user = form.save(commit=False)
+                        user.avatar = avatar
+                        user.save()
+                        return redirect('profile', pk=user.pk)  # Перенаправление на профиль отредактированного пользователя
+                        logging.info("User %s updated profile and avatar.", user.username)
+                        messages.success(request, "Профиль успешно обновлен.")
+                        return redirect(reverse('profile', args=[user.username]))
+
+                    except Image.UnidentifiedImageError:
+                        logging.warning("User %s tried to upload a non-image file as avatar: %s", user.username, avatar.name)
+                        messages.error(request, "Выбранный файл не является изображением. Пожалуйста, загрузите файл изображения.")
+                        return render(request, self.template_name, {'form': form})
+
+                    except Exception as img_error:  # Ловим другие ошибки при работе с Pillow
+                        logging.error("Error processing avatar upload for user %s: %s", user.username, img_error, exc_info=True)
+                        messages.error(request, "Произошла ошибка при обработке аватара.")
+                        return render(request, self.template_name, {'form': form})
+
+                else:
+                    form.save()
+                    logging.info("User %s updated profile (no avatar change).", user.username)
+                    messages.success(request, "Профиль успешно обновлен.")
+                    return redirect('profile', pk=user.pk)
+
+            except Exception as e:
+                # Логирование других исключений при сохранении профиля
+                logging.error("Error updating profile for user %s: %s", user.username, e, exc_info=True)
+                messages.error(request, "Произошла ошибка при обновлении профиля.")
+                return render(request, self.template_name, {'form': form})
+        else:
+            # Ошибка валидации формы
+            logging.warning("Profile update failed for user %s due to form errors.", request.user.username)
+            return render(request, self.template_name, {'form': form})
 
         return render(request, self.template_name, {'form': form, 'user_profile': user})
-
 # Create your views here.

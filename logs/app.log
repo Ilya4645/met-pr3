@@ -1,0 +1,55 @@
+2026-05-15 23:29:36 - users - INFO - settings.<module>:18 - Logging system initialized.
+2026-05-15 23:29:43 - users - INFO - settings.<module>:18 - Logging system initialized.
+2026-05-15 23:29:47 - users - INFO - settings.<module>:18 - Logging system initialized.
+2026-05-15 23:30:57 - users - INFO - settings.<module>:18 - Logging system initialized.
+2026-05-15 23:31:38 - users - INFO - settings.<module>:18 - Logging system initialized.
+2026-05-15 23:31:44 - users - INFO - settings.<module>:18 - Logging system initialized.
+2026-05-15 23:31:50 - users - INFO - settings.<module>:18 - Logging system initialized.
+2026-05-15 23:31:50 - users - INFO - settings.<module>:18 - Logging system initialized.
+2026-05-15 23:34:01 - users - INFO - settings.<module>:18 - Logging system initialized.
+2026-05-15 23:34:01 - users - INFO - settings.<module>:18 - Logging system initialized.
+2026-05-15 23:34:44 - users.models - INFO - models.add_friend:37 - Пользователи testuser и root теперь друзья.
+2026-05-15 23:35:36 - users - INFO - settings.<module>:18 - Logging system initialized.
+2026-05-15 23:35:38 - users.models - INFO - models.remove_friend:56 - Пользователи testuser и root больше не друзья.
+2026-05-15 23:46:19 - users - INFO - settings.<module>:18 - Logging system initialized.
+2026-05-15 23:53:56 - users - INFO - settings.<module>:18 - Logging system initialized.
+2026-05-15 23:55:34 - users - INFO - settings.<module>:18 - Logging system initialized.
+2026-05-15 23:57:11 - users - INFO - settings.<module>:18 - Logging system initialized.
+2026-05-16 00:04:20 - users - INFO - settings.<module>:18 - Logging system initialized.
+2026-05-16 00:04:25 - users - INFO - settings.<module>:18 - Logging system initialized.
+2026-05-16 00:04:35 - users - INFO - settings.<module>:18 - Logging system initialized.
+2026-05-16 00:04:35 - users - INFO - settings.<module>:18 - Logging system initialized.
+2026-05-16 00:17:13 - users - INFO - settings.<module>:18 - Logging system initialized.
+2026-05-16 00:18:13 - users - INFO - settings.<module>:18 - Logging system initialized.
+2026-05-16 00:18:56 - users - INFO - settings.<module>:18 - Logging system initialized.
+2026-05-16 00:24:35 - users - INFO - settings.<module>:18 - Logging system initialized.
+2026-05-16 00:41:11 - users - INFO - settings.<module>:18 - Logging system initialized.
+2026-05-16 00:42:02 - users - INFO - settings.<module>:18 - Logging system initialized.
+2026-05-16 00:42:20 - users - INFO - settings.<module>:18 - Logging system initialized.
+2026-05-16 00:43:11 - users - INFO - settings.<module>:18 - Logging system initialized.
+2026-05-16 10:44:04 - users - INFO - settings.<module>:18 - Logging system initialized.
+2026-05-16 10:44:10 - users - INFO - settings.<module>:18 - Logging system initialized.
+2026-05-16 10:47:39 - users.models - INFO - models.add_friend:37 - Пользователи user и user2 теперь друзья.
+2026-05-16 10:48:49 - users.models - INFO - models.remove_friend:56 - Пользователи user и user2 больше не друзья.
+2026-05-16 10:49:49 - users - INFO - settings.<module>:18 - Logging system initialized.
+2026-05-16 10:50:17 - users.models - WARNING - models.validate_phone_number:12 - Попытка ввести некорректный номер телефона: abc-123
+2026-05-16 10:52:11 - users - INFO - settings.<module>:18 - Logging system initialized.
+2026-05-16 10:52:47 - users.models - WARNING - models.validate_phone_number:12 - Попытка ввести некорректный номер телефона: abc-123
+2026-05-16 11:06:04 - users - INFO - settings.<module>:18 - Logging system initialized.
+2026-05-16 11:06:31 - users.models - WARNING - models.validate_phone_number:12 - Попытка ввести некорректный номер телефона: abc-123
+2026-05-16 11:06:57 - users - INFO - settings.<module>:18 - Logging system initialized.
+2026-05-16 11:07:26 - users.models - WARNING - models.validate_phone_number:12 - Попытка ввести некорректный номер телефона: abc-123
+2026-05-16 11:07:46 - users - INFO - settings.<module>:18 - Logging system initialized.
+2026-05-16 11:08:10 - users.models - WARNING - models.validate_phone_number:12 - Попытка ввести некорректный номер телефона: abc-123
+2026-05-16 11:12:41 - users - INFO - settings.<module>:18 - Logging system initialized.
+2026-05-16 11:13:03 - users.models - WARNING - models.validate_phone_number:12 - Попытка ввести некорректный номер телефона: abc-123
+2026-05-16 11:13:56 - users - INFO - settings.<module>:18 - Logging system initialized.
+2026-05-16 11:14:18 - users.models - WARNING - models.validate_phone_number:12 - Попытка ввести некорректный номер телефона: abc-123
+2026-05-16 11:16:03 - users - INFO - settings.<module>:18 - Logging system initialized.
+2026-05-16 11:16:22 - users.models - WARNING - models.validate_phone_number:12 - Попытка ввести некорректный номер телефона: abc-123
+2026-05-16 11:17:25 - users - INFO - settings.<module>:18 - Logging system initialized.
+2026-05-16 11:17:47 - users.models - WARNING - models.validate_phone_number:12 - Попытка ввести некорректный номер телефона: abc-123
+2026-05-16 11:21:31 - users - INFO - settings.<module>:18 - Logging system initialized.
+2026-05-16 11:22:01 - users.models - WARNING - models.validate_phone_number:12 - Попытка ввести некорректный номер телефона: abc-123
+2026-05-16 11:23:29 - users - INFO - settings.<module>:18 - Logging system initialized.
+2026-05-16 11:23:51 - users.models - WARNING - models.validate_phone_number:12 - Попытка ввести некорректный номер телефона: abc-123

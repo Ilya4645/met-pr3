@@ -11,7 +11,11 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 """
 
 from pathlib import Path
+import logging
+import os
 
+from .logs_config import app_logger, auth_logger, registration_logger, friends_logger, exception_logger, get_logger
+app_logger.info("Logging system initialized.")
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -126,3 +130,26 @@ LOGIN_REDIRECT_URL = '/'
 
 EMAIL_BACKEND = 'django.core.mail.backends.filebased.EmailBackend'
 EMAIL_FILE_PATH = BASE_DIR / 'sent_emails'
+
+LOG_DIR = 'logs'
+if not os.path.exists(LOG_DIR):
+    os.makedirs(LOG_DIR)
+
+LOG_FILE_PATH = os.path.join(LOG_DIR, 'application.log')
+
+# Определяем формат логов. Этот формат включает время, уровень, имя логгера,
+# имя модуля/функции, номер строки и само сообщение.
+LOG_FORMAT = '%(asctime)s - %(name)s - %(levelname)s - %(funcName)s:%(lineno)d - %(message)s'
+
+logging.basicConfig(
+    level=logging.INFO,        # Минимальный уровень для логирования (INFO и выше)
+    filename=LOG_FILE_PATH,    # Файл, куда будут писаться логи
+    format=LOG_FORMAT,         # Формат сообщений
+    datefmt='%Y-%m-%d %H:%M:%S' # Формат даты и времени
+)
+
+# Пример сообщения, которое будет записано в application.log
+logging.info("Базовая конфигурация логирования настроена.")
+
+MEDIA_URL = '/avatars/'
+MEDIA_ROOT = os.path.join(BASE_DIR, 'avatar')

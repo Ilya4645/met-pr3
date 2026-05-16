@@ -6,6 +6,12 @@
 {% block content %}
 <h1>Профиль пользователя: {{ user_profile.username }}</h1>
 
+{% if user_profile.avatar %}
+    <img src="{{ user_profile.avatar.url }}" alt="Avatar", width="180px", height="180px">
+{% else %}
+    <p><strong>Аватар пока не загружен</strong></p>
+{% endif %}
+
 <p><strong>Имя:</strong> {{ user_profile.first_name }} {{ user_profile.last_name }}</p>
 <p><strong>Email:</strong> {{ user_profile.email }}</p>
 <p><strong>Телефон:</strong> {{ user_profile.phone_number|default:"Не указан" }}</p> {# display, если есть, иначе "Не указан" #}

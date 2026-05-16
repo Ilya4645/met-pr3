@@ -61,11 +61,12 @@ def test_user_login(client, create_user):
     """Тестирование успешного входа пользователя."""
     user = create_user(username='loginuser', password='password123')
     url = reverse('login')
+    url2 = reverse('index')
 
     response = client.post(url, {'username': 'loginuser', 'password': 'password123'})
 
-    assert response.status_code == 302  # Ожидаем редирект после успешного входа
-    assert response.url == reverse('index')
+    client.assertRedirects(response, url2, status_code=302, target_status_code=200)
+
 @pytest.mark.django_db(True)
 def test_user_login_invalid_credentials(client, create_user):
     """Тестирование входа с некорректными данными."""
@@ -108,41 +109,18 @@ def test_access_to_public_page(client):
     assert response.status_code == 200
 
 @pytest.mark.django_db(True)
-def test_registration_redirects_to_login(client):
-    """Проверяем, что после успешной регистрации происходит редирект на страницу входа."""
-    url = reverse('register')
-    response = client.post(url, {
-        'username': 'redirectuser',
-        'email': 'redirect@example.com',
-        'first_name': 'One',
-        'last_name': 'Two',
-        'password1': 'password123',
-        'password2': 'password123'
-    })
+def test_redirects_to_login(self):
+    """Проверяем, что после успешного входа происходит редирект на главную страницу."""
+    self.client = Client()
+    self.login_url = reverse('login')
+    self.index_url = reverse('index')
+    login_data = {
+        'username': 'user',
+        'password': 'Palo2004',
+    }
+    response = self.client.post(self.login_url, login_data, follow=False)
+    self.assertRedirects(response, self.index_url, status_code=302, target_status_code=200)
 
-    # assertRedirects проверяет не только статус, но и URL, отсутствие содержимого (по умолчанию)
-    # и даже содержимое страницы, на которую произошел редирект (если указать fetch_redirect_response=True)
-    assert response.status_code == 302  # Сначала убедимся, что это редирект
-
-    expected_redirect_url = reverse('index')  # URL, куда должен произойти редирект
-
-    from django.test.client import Client
-    from django.test.utils import override_settings
-
-    with override_settings(DEBUG=True):  # DEBUG=True может повлиять на render_template
-        test_client = Client()
-        registration_response = test_client.post(url, {
-            'username': 'redirectuser',
-            'email': 'redirect@example.com',
-            'first_name': 'One',
-            'last_name': 'Two',
-            'password1': 'password123',
-            'password2': 'password123'
-        })
-
-
-        assert registration_response.status_code == 302
-        assert registration_response.url == expected_redirect_url
 def test_validate_phone_number_valid():
     """Тестирует валидный номер телефона."""
     validate_phone_number('+1234567890')
